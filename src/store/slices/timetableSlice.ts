@@ -1,26 +1,16 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
-import type { Lecture, TimetableData } from '../../types';
-import monday from '../../data/monday.json';
-import tuesday from '../../data/tuesday.json';
-import wednesday from '../../data/wednesday.json';
-import thursday from '../../data/thursday.json';
-import friday from '../../data/friday.json';
-
-const allLectures: Lecture[] = [
-  ...monday.lectures,
-  ...tuesday.lectures,
-  ...wednesday.lectures,
-  ...thursday.lectures,
-  ...friday.lectures,
-] as Lecture[];
+import type { Lecture } from '../../types';
+import { ALL_TIMETABLES, type BatchId } from '../../data/timetables';
 
 interface TimetableState {
   lectures: Lecture[];
+  currentBatch: BatchId | null;
   lastUpdated: string;
 }
 
 const initialState: TimetableState = {
-  lectures: allLectures,
+  lectures: [],
+  currentBatch: null,
   lastUpdated: new Date().toISOString(),
 };
 
@@ -28,12 +18,14 @@ const timetableSlice = createSlice({
   name: 'timetable',
   initialState,
   reducers: {
-    setTimetable(state, action: PayloadAction<TimetableData>) {
-      state.lectures = action.payload.lectures;
+    setBatch(state, action: PayloadAction<BatchId>) {
+      state.lectures = ALL_TIMETABLES[action.payload] as Lecture[];
+      state.currentBatch = action.payload;
       state.lastUpdated = new Date().toISOString();
     },
   },
 });
 
-export const { setTimetable } = timetableSlice.actions;
+export const { setBatch } = timetableSlice.actions;
 export default timetableSlice.reducer;
+

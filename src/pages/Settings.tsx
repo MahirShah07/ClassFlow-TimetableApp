@@ -1,24 +1,43 @@
-import { useDispatch, useSelector } from 'react-redux';
-import type { RootState } from '../store';
+import { useDispatch } from 'react-redux';
+import { useNavigate, useParams } from 'react-router-dom';
 import { 
   toggleTheme, 
   toggleAutoRefresh, 
   toggleNotifications, 
-  toggleTimeFormat 
+  toggleTimeFormat,
+  setSelectedBatch,
 } from '../store/slices/settingsSlice';
+import { useSelector } from 'react-redux';
+import type { RootState } from '../store';
 import { motion } from 'framer-motion';
 import { Switch } from 'antd';
 import { 
   BgColorsOutlined, 
   SyncOutlined, 
   BellOutlined, 
-  ClockCircleOutlined
+  ClockCircleOutlined,
+  SwapOutlined,
+  TeamOutlined,
 } from '@ant-design/icons';
+import { BATCH_CONFIG, parseBatchId } from '../data/timetables';
+import type { BatchId } from '../data/timetables';
 import './Settings.css';
 
 export default function Settings() {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const settings = useSelector((state: RootState) => state.settings);
+
+  // Read batch from URL params for reliable display (not from persisted state)
+  const { batch, section } = useParams<{ batch: string; section: string }>();
+  const batchId = parseBatchId(batch, section);
+  const currentBatch = batchId ? BATCH_CONFIG[batchId] : null;
+
+  const handleChangeBatch = () => {
+    // Clear saved batch so the BatchSelector shows
+    dispatch(setSelectedBatch(null as unknown as BatchId));
+    navigate('/');
+  };
 
   return (
     <motion.div 
@@ -33,6 +52,47 @@ export default function Settings() {
           Customize your experience
         </p>
       </header>
+
+      {/* Current Batch */}
+      <div className="settings-section glass" style={{ marginBottom: '16px' }}>
+        <h3 className="settings-title">My Section</h3>
+
+        <div className="setting-item">
+          <div className="setting-info">
+            <div className="setting-icon"><TeamOutlined /></div>
+            <div>
+              <div style={{ fontWeight: 600 }}>
+                {currentBatch ? currentBatch.label : 'Not selected'}
+              </div>
+              {currentBatch && (
+                <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginTop: '2px' }}>
+                  Semester III · Adani University
+                </div>
+              )}
+            </div>
+          </div>
+          <button
+            onClick={handleChangeBatch}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '6px',
+              background: 'rgba(22,119,255,0.1)',
+              color: 'var(--primary-color)',
+              border: 'none',
+              borderRadius: '10px',
+              padding: '8px 14px',
+              fontSize: '13px',
+              fontWeight: 600,
+              cursor: 'pointer',
+              fontFamily: 'inherit',
+            }}
+          >
+            <SwapOutlined />
+            Change
+          </button>
+        </div>
+      </div>
 
       <div className="settings-section glass">
         <h3 className="settings-title">Preferences</h3>
@@ -72,3 +132,4 @@ export default function Settings() {
     </motion.div>
   );
 }
+

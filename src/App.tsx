@@ -9,6 +9,18 @@ import Today from './pages/Today';
 import Week from './pages/Week';
 import Subjects from './pages/Subjects';
 import Settings from './pages/Settings';
+import BatchSelector from './pages/BatchSelector';
+import { BATCH_CONFIG } from './data/timetables';
+
+/** Redirects "/" to the saved batch URL if one exists, else shows BatchSelector */
+function RootRedirect() {
+  const selectedBatch = useSelector((state: RootState) => state.settings.selectedBatch);
+  if (selectedBatch && BATCH_CONFIG[selectedBatch]) {
+    const { batch, section } = BATCH_CONFIG[selectedBatch];
+    return <Navigate to={`/${batch}/${section}`} replace />;
+  }
+  return <BatchSelector />;
+}
 
 function App() {
   const { theme } = useSelector((state: RootState) => state.settings);
@@ -30,14 +42,20 @@ function App() {
     >
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Layout />}>
+          {/* Root — redirect to saved batch or show selector */}
+          <Route path="/" element={<RootRedirect />} />
+
+          {/* Batch-specific routes: /:batch/:section/* */}
+          <Route path="/:batch/:section" element={<Layout />}>
             <Route index element={<Home />} />
-            <Route path="today" element={<Today />} />
-            <Route path="week" element={<Week />} />
+            <Route path="today"    element={<Today />} />
+            <Route path="week"     element={<Week />} />
             <Route path="subjects" element={<Subjects />} />
             <Route path="settings" element={<Settings />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
+
+          {/* Catch-all: back to root */}
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>
     </ConfigProvider>
@@ -45,3 +63,4 @@ function App() {
 }
 
 export default App;
+

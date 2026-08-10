@@ -17,3 +17,6 @@ export interface Lecture {
 export interface TimetableData {
   lectures: Lecture[];
 }
+
+// Re-export batch types for convenience
+export type { BatchId, BatchInfo } from '../data/timetables';
