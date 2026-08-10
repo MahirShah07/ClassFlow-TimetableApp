@@ -1,6 +1,10 @@
 import { useLiveTimetable } from '../hooks/useLiveTimetable';
 import { HeroCard } from '../components/HeroCard';
 import { motion } from 'framer-motion';
+import { useParams } from 'react-router-dom';
+import { useSelector } from 'react-redux';
+import type { RootState } from '../store';
+import { BATCH_CONFIG, parseBatchId } from '../data/timetables';
 import dayjs from 'dayjs';
 
 export default function Home() {
@@ -11,9 +15,15 @@ export default function Home() {
     remainingMinutes,
     todayLectures
   } = useLiveTimetable();
+
+  const { batch, section } = useParams<{ batch: string; section: string }>();
+  const batchId = parseBatchId(batch, section);
+  const batchInfo = batchId ? BATCH_CONFIG[batchId] : null;
   
+  const timeFormat24h = useSelector((state: RootState) => state.settings.timeFormat24h);
+
   const formattedDate = currentTime.format('dddd, MMMM D');
-  const formattedTime = currentTime.format('h:mm A');
+  const formattedTime = currentTime.format(timeFormat24h ? 'HH:mm' : 'h:mm A');
   
   // Calculate today's progress
   let completedCount = 0;
@@ -36,8 +46,26 @@ export default function Home() {
     >
       <header className="page-header" style={{ marginBottom: '24px' }}>
         <h1 style={{ fontSize: '32px', fontWeight: 700, margin: '0 0 4px 0' }}>{formattedTime}</h1>
-        <p style={{ fontSize: '16px', color: 'var(--text-secondary)', margin: 0 }}>{formattedDate}</p>
+        <p style={{ fontSize: '16px', color: 'var(--text-secondary)', margin: '0 0 6px 0' }}>{formattedDate}</p>
+        {batchInfo && (
+          <span style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '6px',
+            background: `${batchInfo.color}18`,
+            color: batchInfo.color,
+            border: `1px solid ${batchInfo.color}40`,
+            borderRadius: '8px',
+            padding: '3px 10px',
+            fontSize: '12px',
+            fontWeight: 700,
+            letterSpacing: '0.3px',
+          }}>
+            📚 {batchInfo.label}
+          </span>
+        )}
       </header>
+
 
       <HeroCard 
         currentLecture={currentLecture}
