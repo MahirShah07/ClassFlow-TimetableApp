@@ -2,17 +2,14 @@ import type { Lecture } from '../types';
 
 // ─── Color Palette ────────────────────────────────────────────────────────────
 const COLORS = {
-  LA:     '#eb2f96', // Linear Algebra         — pink
-  PS:     '#52c41a', // Probability & Stats     — green
-  IC:     '#722ed1', // Integral Calculus       — purple
-  DBMS:   '#f5222d', // Database Mgmt Systems   — red
-  ADA:    '#1677ff', // Analysis & Design Algo  — blue
-  JAVA:   '#faad14', // Introduction to JAVA    — gold
-  MM:     '#2f54eb', // Mind Mapping            — indigo
-  EE:     '#13c2c2', // Engineering Economics   — teal
-  LUNCH:  '#fa8c16', // Lunch Break             — orange
-  SPORTS: '#13c2c2', // Sports                  — teal
-  CLUB:   '#fa541c', // Club Activity           — volcano
+  GT:    '#eb2f96', // Graph Theory                                   — pink
+  PDE:   '#52c41a', // Partial Differential Equations                 — green
+  IC:    '#722ed1', // Ideation & Conceptualization                      — purple
+  CAOS:  '#1677ff', // Computer Architecture & Operating Systems      — blue
+  DCCN:  '#f5222d', // Data Communication & Computer Networks         — red
+  CONM:  '#faad14', // Computer Oriented Numerical Methods            — gold
+  QST:   '#13c2c2', // Basics of Quantum Science and Technology       — teal
+  LUNCH: '#fa8c16', // Lunch Break                                    — orange
 };
 
 // ─── Helper ────────────────────────────────────────────────────────────────────
@@ -34,159 +31,132 @@ function mk(
   return { id, subject, faculty, startTime, endTime, room, floor, building, type, day, semester, division, color };
 }
 
-const LUNCH = (id: string, day: string, div: string): Lecture =>
-  mk(id, 'Lunch Break', '—', '11:10', '12:00', '—', 0, '—', 'Break', day, '3', div, COLORS.LUNCH);
+const LUNCH = (id: string, day: string, div: string, startTime = '12:10', endTime = '13:00'): Lecture =>
+  mk(id, 'Lunch Break', '-', startTime, endTime, '-', 0, '-', 'Break', day, '4', div, COLORS.LUNCH);
 
 // ═══════════════════════════════════════════════════════════════════════════════
-// CSAM-A — Semester III
+// CSAM-A — Semester IV (w.e.f. 28/12/2026)
 // Sub-groups: A1, A2, A3
-// Common faculty:
-//   AB  = Dr. Ashlesha Bhise      (LA)
-//   YS  = Dr. Yogendra Singh      (PS)
-//   VM  = Dr. Vandana Maurya      (IC)
-//   AM  = Mr. Atul Makwana        (DBMS)
-//   KH  = Dr. Krishna Hingrajiya  (ADA)
-//   AND = Ms. Aneri Dave          (JAVA)
-//   VR  = Dr. Vaishnavee Rathod   (MM)
-//   MR  = Dr. Manju Raisinghani   (EE)
-//   MB  = Mr. Mitesh Bhavsar      (PS Tutorial)
+// Faculty:
+//   AB  = Dr. Ashlesha Bhise     (GT)
+//   YS  = Dr. Yogendra Singh     (PDE)
+//   ROP = Dr. Ronak Patel        (CAOS)
+//   SR  = Dr. Shweta Redkar      (DCCN)
+//   AKT = Dr. Ankit Sharma       (CONM)
+//   RUP = Ms. Rucha Patel        (DCCN Lab)
+//   JUT = Mr. Jay Tanna          (QST)
+//   MB  = Mr. Mitesh Bhavsar     (CONM Lab)
+//   HP  = Ms. Himani Prajapati   (IC)
 // ═══════════════════════════════════════════════════════════════════════════════
-
-// ─── Shared CSAM-A lectures (same for A1, A2, A3) ────────────────────────────
-// These are cloned with the correct division per sub-group below.
 
 function csamAShared(div: string): Lecture[] {
   return [
     // MONDAY
-    mk(`${div}-mon-la`,    'Linear Algebra',               'Dr. Ashlesha Bhise',     '09:10','10:00','503',3,'Main Block','Theory',  'Monday',   '3',div,COLORS.LA),
-    mk(`${div}-mon-ic`,    'Integral Calculus',             'Dr. Vandana Maurya',     '10:10','11:00','503',5,'Main Block','Theory',  'Monday',   '3',div,COLORS.IC),
+    mk(`${div}-mon-pde`,  'Partial Differential Equations',            'Dr. Yogendra Singh',   '09:10', '10:00', '306',   3, 'Main Block',       'Theory', 'Monday',    '4', div, COLORS.PDE),
+    mk(`${div}-mon-qst`,  'Basics of Quantum Science and Technology',  'Mr. Jay Tanna',        '10:10', '11:00', '306',   3, 'Main Block',       'Theory', 'Monday',    '4', div, COLORS.QST),
+    mk(`${div}-mon-dccn`, 'Data Communication & Computer Networks',    'Dr. Shweta Redkar',    '11:10', '12:00', '306',   3, 'Main Block',       'Theory', 'Monday',    '4', div, COLORS.DCCN),
     LUNCH(`${div}-mon-ln`, 'Monday', div),
-    mk(`${div}-mon-dbms`,  'Database Management Systems',   'Mr. Atul Makwana',       '12:10','13:00','302',3,'Main Block','Theory',  'Monday',   '3',div,COLORS.DBMS),
+    mk(`${div}-mon-caos`, 'Computer Architecture and Operating Systems','Dr. Ronak Patel',     '13:10', '14:00', '306',   3, 'Main Block',       'Theory', 'Monday',    '4', div, COLORS.CAOS),
     // TUESDAY
-    mk(`${div}-tue-ps`,    'Probability and Statistics',    'Dr. Yogendra Singh',     '09:10','10:00','503',5,'Main Block','Theory',  'Tuesday',  '3',div,COLORS.PS),
-    mk(`${div}-tue-ada`,   'Analysis and Design Algorithms','Dr. Krishna Hingrajiya', '10:10','11:00','503',5,'Main Block','Theory',  'Tuesday',  '3',div,COLORS.ADA),
+    mk(`${div}-tue-pde`,  'Partial Differential Equations',            'Dr. Yogendra Singh',   '11:10', '12:00', '502',   5, 'Main Block',       'Theory', 'Tuesday',   '4', div, COLORS.PDE),
     LUNCH(`${div}-tue-ln`, 'Tuesday', div),
-    mk(`${div}-tue-ee`,    'Engineering Economics',         'Dr. Manju Raisinghani',  '12:10','13:00','301',3,'Main Block','Theory',  'Tuesday',  '3',div,COLORS.EE),
-    mk(`${div}-tue-java`,  'Introduction to JAVA',          'Ms. Aneri Dave',         '13:10','14:00','302',3,'Main Block','Theory',  'Tuesday',  '3',div,COLORS.JAVA),
+    mk(`${div}-tue-caos`, 'Computer Architecture and Operating Systems','Dr. Ronak Patel',     '13:10', '14:00', '502',   5, 'Main Block',       'Theory', 'Tuesday',   '4', div, COLORS.CAOS),
+    mk(`${div}-tue-gt`,   'Graph Theory',                              'Dr. Ashlesha Bhise',   '14:10', '15:00', '502',   5, 'Main Block',       'Theory', 'Tuesday',   '4', div, COLORS.GT),
     // WEDNESDAY
-    mk(`${div}-wed-la`,    'Linear Algebra',               'Dr. Ashlesha Bhise',     '09:10','10:00','503',5,'Main Block','Theory',  'Wednesday','3',div,COLORS.LA),
-    mk(`${div}-wed-ps`,    'Probability and Statistics',    'Dr. Yogendra Singh',     '10:10','11:00','503',5,'Main Block','Theory',  'Wednesday','3',div,COLORS.PS),
+    mk(`${div}-wed-dccn`, 'Data Communication & Computer Networks',    'Dr. Shweta Redkar',    '09:10', '10:00', 'IN201', 2, 'INSPIRE Building', 'Theory', 'Wednesday', '4', div, COLORS.DCCN),
+    mk(`${div}-wed-qst`,  'Basics of Quantum Science and Technology',  'Mr. Jay Tanna',        '10:10', '11:00', 'IN201', 2, 'INSPIRE Building', 'Theory', 'Wednesday', '4', div, COLORS.QST),
+    mk(`${div}-wed-caos`, 'Computer Architecture and Operating Systems','Dr. Ronak Patel',     '11:10', '12:00', 'IN201', 2, 'INSPIRE Building', 'Theory', 'Wednesday', '4', div, COLORS.CAOS),
     LUNCH(`${div}-wed-ln`, 'Wednesday', div),
-    mk(`${div}-wed-dbms`,  'Database Management Systems',   'Mr. Atul Makwana',       '12:10','13:00','306',3,'Main Block','Theory',  'Wednesday','3',div,COLORS.DBMS),
-    mk(`${div}-wed-ada`,   'Analysis and Design Algorithms','Dr. Krishna Hingrajiya', '13:10','14:00','404',4,'Main Block','Theory',  'Wednesday','3',div,COLORS.ADA),
     // THURSDAY
-    mk(`${div}-thu-la`,    'Linear Algebra',               'Dr. Ashlesha Bhise',     '09:10','10:00','503',5,'Main Block','Theory',  'Thursday', '3',div,COLORS.LA),
-    mk(`${div}-thu-ic`,    'Integral Calculus',             'Dr. Vandana Maurya',     '10:10','11:00','503',5,'Main Block','Theory',  'Thursday', '3',div,COLORS.IC),
+    mk(`${div}-thu-gt`,   'Graph Theory',                              'Dr. Ashlesha Bhise',   '11:10', '12:00', '202',   2, 'Main Block',       'Theory', 'Thursday',  '4', div, COLORS.GT),
     LUNCH(`${div}-thu-ln`, 'Thursday', div),
-    mk(`${div}-thu-dbms`,  'Database Management Systems',   'Mr. Atul Makwana',       '12:10','13:00','301',3,'Main Block','Theory',  'Thursday', '3',div,COLORS.DBMS),
-    mk(`${div}-thu-ada`,   'Analysis and Design Algorithms','Dr. Krishna Hingrajiya', '13:10','14:00','404',4,'Main Block','Theory',  'Thursday', '3',div,COLORS.ADA),
-    mk(`${div}-thu-ps`,    'Probability and Statistics',    'Dr. Yogendra Singh',     '16:10','17:00','304',3,'Main Block','Theory',  'Thursday', '3',div,COLORS.PS),
-    // FRIDAY
-    LUNCH(`${div}-fri-ln`, 'Friday', div),
-    mk(`${div}-fri-ee`,    'Engineering Economics',         'Dr. Manju Raisinghani',  '12:10','13:00','304',3,'Main Block','Theory',  'Friday',   '3',div,COLORS.EE),
-    mk(`${div}-fri-dbms`,  'Database Management Systems',   'Mr. Atul Makwana',       '13:10','14:00','305',3,'Main Block','Theory',  'Friday',   '3',div,COLORS.DBMS),
-    mk(`${div}-fri-java`,  'Introduction to JAVA',          'Ms. Aneri Dave',         '15:10','16:00','305',3,'Main Block','Theory',  'Friday',   '3',div,COLORS.JAVA),
-    mk(`${div}-fri-mm`,    'Mind Mapping',                  'Dr. Vaishnavee Rathod',  '16:10','18:00','302',3,'Main Block','Theory',  'Friday',   '3',div,COLORS.MM),
+    // FRIDAY (Lunch is 13:10 - 14:00 after 2-hour IC)
+    mk(`${div}-fri-conm`, 'Computer Oriented Numerical Methods',       'Dr. Ankit Sharma',     '09:10', '10:00', 'IN201', 2, 'INSPIRE Building', 'Theory', 'Friday',    '4', div, COLORS.CONM),
+    mk(`${div}-fri-dccn`, 'Data Communication & Computer Networks',    'Dr. Shweta Redkar',    '10:10', '11:00', 'IN201', 2, 'INSPIRE Building', 'Theory', 'Friday',    '4', div, COLORS.DCCN),
+    mk(`${div}-fri-ic`,   'Ideation & Conceptualization',                 'Ms. Himani Prajapati', '11:10', '13:00', 'IN201', 2, 'INSPIRE Building', 'Theory', 'Friday',    '4', div, COLORS.IC),
+    LUNCH(`${div}-fri-ln`, 'Friday', div, '13:10', '14:00'),
   ];
 }
 
 // ─── CSAM-A1 ──────────────────────────────────────────────────────────────────
 const csamA1Lectures: Lecture[] = [
   ...csamAShared('CSAM-A1'),
-  // MONDAY — group specific
-  mk('a1-mon-pstut','Probability and Statistics (Tutorial)','Mr. Mitesh Bhavsar','13:10','14:00','304',3,'Main Block','Tutorial','Monday','3','CSAM-A1',COLORS.PS),
-  mk('a1-mon-java-lab','Introduction to JAVA (Lab)','Ms. Aneri Dave','14:10','16:00','3B',3,'Computer Lab','Practical','Monday','3','CSAM-A1',COLORS.JAVA),
-  // TUESDAY — group specific
-  mk('a1-tue-dbms-lab','Database Management Systems (Lab)','Mr. Atul Makwana','14:10','16:00','5A',5,'Computer Lab','Practical','Tuesday','3','CSAM-A1',COLORS.DBMS),
-  // WEDNESDAY — group specific
-  mk('a1-wed-la2','Linear Algebra','Dr. Ashlesha Bhise','14:10','15:00','302',3,'Main Block','Theory','Wednesday','3','CSAM-A1',COLORS.LA),
-  mk('a1-wed-ic2','Integral Calculus','Dr. Vandana Maurya','15:10','16:00','303A',3,'Main Block','Theory','Wednesday','3','CSAM-A1',COLORS.IC),
-  // THURSDAY — group specific
-  mk('a1-thu-ada-lab','Analysis and Design Algorithms (Lab)','Dr. Krishna Hingrajiya','14:10','16:00','5C',5,'Computer Lab','Practical','Thursday','3','CSAM-A1',COLORS.ADA),
-  // FRIDAY — A1 has no morning group slot (A3 has DBMS lab, A2 has PS tut at 10-11)
+  // TUESDAY — morning lab
+  mk('a1-tue-conm-lab', 'Computer Oriented Numerical Methods (Lab)',       'Mr. Mitesh Bhavsar', '09:10', '11:00', '5B',   5, 'Computer Lab', 'Practical', 'Tuesday',   '4', 'CSAM-A1', COLORS.CONM),
+  // WEDNESDAY — afternoon tutorial
+  mk('a1-wed-gt-tut',   'Graph Theory',                                    'Dr. Ashlesha Bhise', '13:10', '14:00', '303B', 3, 'Main Block',   'Tutorial',  'Wednesday', '4', 'CSAM-A1', COLORS.GT),
+  mk('a1-wed-pde-tut',  'Partial Differential Equations',                  'Dr. Yogendra Singh', '14:10', '15:00', '303B', 3, 'Main Block',   'Tutorial',  'Wednesday', '4', 'CSAM-A1', COLORS.PDE),
+  // THURSDAY — morning & afternoon labs
+  mk('a1-thu-caos-lab', 'Computer Architecture and Operating Systems (Lab)','Dr. Ronak Patel',   '09:10', '11:00', '5A',   5, 'Computer Lab', 'Practical', 'Thursday',  '4', 'CSAM-A1', COLORS.CAOS),
+  mk('a1-thu-dccn-lab', 'Data Communication & Computer Networks (Lab)',    'Dr. Shweta Redkar',  '13:10', '15:00', '5B',   5, 'Computer Lab', 'Practical', 'Thursday',  '4', 'CSAM-A1', COLORS.DCCN),
 ];
 
 // ─── CSAM-A2 ──────────────────────────────────────────────────────────────────
 const csamA2Lectures: Lecture[] = [
   ...csamAShared('CSAM-A2'),
-  // MONDAY — group specific
-  mk('a2-mon-dbms-lab','Database Management Systems (Lab)','Mr. Atul Makwana','14:10','16:00','5A',5,'Computer Lab','Practical','Monday','3','CSAM-A2',COLORS.DBMS),
-  // TUESDAY — group specific
-  mk('a2-tue-ic2','Integral Calculus','Dr. Vandana Maurya','14:10','15:00','303A',3,'Main Block','Theory','Tuesday','3','CSAM-A2',COLORS.IC),
-  mk('a2-tue-la2','Linear Algebra','Dr. Ashlesha Bhise','15:10','16:00','302',3,'Main Block','Theory','Tuesday','3','CSAM-A2',COLORS.LA),
-  // WEDNESDAY — group specific
-  mk('a2-wed-ada-lab','Analysis and Design Algorithms (Lab)','Dr. Krishna Hingrajiya','14:10','16:00','2A',2,'Computer Lab','Practical','Wednesday','3','CSAM-A2',COLORS.ADA),
-  // THURSDAY — group specific
-  mk('a2-thu-java-lab','Introduction to JAVA (Lab)','Ms. Aneri Dave','14:10','16:00','2C',2,'Computer Lab','Practical','Thursday','3','CSAM-A2',COLORS.JAVA),
-  // FRIDAY — group specific
-  mk('a2-fri-pstut','Probability and Statistics (Tutorial)','Mr. Mitesh Bhavsar','10:10','11:00','303A',3,'Main Block','Tutorial','Friday','3','CSAM-A2',COLORS.PS),
+  // TUESDAY — morning lab
+  mk('a2-tue-dccn-lab', 'Data Communication & Computer Networks (Lab)',    'Ms. Rucha Patel',    '09:10', '11:00', '3C',   3, 'Computer Lab', 'Practical', 'Tuesday',   '4', 'CSAM-A2', COLORS.DCCN),
+  // WEDNESDAY — afternoon lab
+  mk('a2-wed-conm-lab', 'Computer Oriented Numerical Methods (Lab)',       'Mr. Mitesh Bhavsar', '13:10', '15:00', '5C',   5, 'Computer Lab', 'Practical', 'Wednesday', '4', 'CSAM-A2', COLORS.CONM),
+  // THURSDAY — morning tutorial & afternoon lab
+  mk('a2-thu-pde-tut',  'Partial Differential Equations',                  'Dr. Yogendra Singh', '09:10', '10:00', '303A', 3, 'Main Block',   'Tutorial',  'Thursday',  '4', 'CSAM-A2', COLORS.PDE),
+  mk('a2-thu-gt-tut',   'Graph Theory',                                    'Dr. Ashlesha Bhise', '10:10', '11:00', '303A', 3, 'Main Block',   'Tutorial',  'Thursday',  '4', 'CSAM-A2', COLORS.GT),
+  mk('a2-thu-caos-lab', 'Computer Architecture and Operating Systems (Lab)','Dr. Ronak Patel',   '13:10', '15:00', '5A',   5, 'Computer Lab', 'Practical', 'Thursday',  '4', 'CSAM-A2', COLORS.CAOS),
 ];
 
 // ─── CSAM-A3 ──────────────────────────────────────────────────────────────────
 const csamA3Lectures: Lecture[] = [
   ...csamAShared('CSAM-A3'),
-  // MONDAY — group specific
-  mk('a3-mon-ic2','Integral Calculus','Dr. Vandana Maurya','13:10','14:00','504',5,'Main Block','Theory','Monday','3','CSAM-A3',COLORS.IC),
-  mk('a3-mon-ada-lab','Analysis and Design Algorithms (Lab)','Dr. Krishna Hingrajiya','14:10','16:00','2A',2,'Computer Lab','Practical','Monday','3','CSAM-A3',COLORS.ADA),
-  // WEDNESDAY — group specific
-  mk('a3-wed-java-lab','Introduction to JAVA (Lab)','Ms. Aneri Dave','14:10','16:00','2C',2,'Computer Lab','Practical','Wednesday','3','CSAM-A3',COLORS.JAVA),
-  // THURSDAY — group specific
-  mk('a3-thu-la2','Linear Algebra','Dr. Ashlesha Bhise','15:10','16:00','303A',3,'Main Block','Theory','Thursday','3','CSAM-A3',COLORS.LA),
-  // FRIDAY — group specific
-  mk('a3-fri-dbms-lab','Database Management Systems (Lab)','Mr. Atul Makwana','09:10','11:00','3C',3,'Computer Lab','Practical','Friday','3','CSAM-A3',COLORS.DBMS),
-  mk('a3-fri-pstut','Probability and Statistics (Tutorial)','Mr. Mitesh Bhavsar','14:10','15:00','303A',3,'Main Block','Tutorial','Friday','3','CSAM-A3',COLORS.PS),
+  // TUESDAY — morning lab
+  mk('a3-tue-caos-lab', 'Computer Architecture and Operating Systems (Lab)','Dr. Ronak Patel',   '09:10', '11:00', '2A',   2, 'Computer Lab', 'Practical', 'Tuesday',   '4', 'CSAM-A3', COLORS.CAOS),
+  // WEDNESDAY — afternoon lab
+  mk('a3-wed-dccn-lab', 'Data Communication & Computer Networks (Lab)',    'Dr. Shweta Redkar',  '13:10', '15:00', '4B',   4, 'Computer Lab', 'Practical', 'Wednesday', '4', 'CSAM-A3', COLORS.DCCN),
+  // THURSDAY — morning lab & afternoon tutorial
+  mk('a3-thu-conm-lab', 'Computer Oriented Numerical Methods (Lab)',       'Mr. Mitesh Bhavsar', '09:10', '11:00', '5B',   5, 'Computer Lab', 'Practical', 'Thursday',  '4', 'CSAM-A3', COLORS.CONM),
+  mk('a3-thu-gt-tut',   'Graph Theory',                                    'Dr. Ashlesha Bhise', '13:10', '14:00', '303A', 3, 'Main Block',   'Tutorial',  'Thursday',  '4', 'CSAM-A3', COLORS.GT),
+  mk('a3-thu-pde-tut',  'Partial Differential Equations',                  'Dr. Yogendra Singh', '14:10', '15:00', '303A', 3, 'Main Block',   'Tutorial',  'Thursday',  '4', 'CSAM-A3', COLORS.PDE),
 ];
 
 // ═══════════════════════════════════════════════════════════════════════════════
-// CSAM-B — Semester III
+// CSAM-B — Semester IV (w.e.f. 28/12/2026)
 // Sub-groups: B1, B2, B3
-// Common faculty:
-//   AB  = Dr. Ashlesha Bhise      (LA)
-//   YS  = Dr. Yogendra Singh      (PS)
-//   NB  = Mr. Naimesh Bhavsar     (PS theory slots)
-//   VM  = Dr. Vandana Maurya      (IC)
-//   AND = Ms. Aneri Dave          (DBMS)
-//   AG  = Ms. Ati Garg            (ADA)
-//   VC  = Dr. Vaishali Chourey    (JAVA)
-//   AR  = Ms. Alpa Rupala         (JAVA Lab)
-//   JS  = Mr. Jayesh Solanki      (MM)
-//   MR  = Dr. Manju Raisinghani   (EE)
-//   KH  = Dr. Krishna Hingrajiya  (ADA-B1 Lab on Mon)
-//   AM  = Mr. Atul Makwana        (ADA-B2 Lab on Tue, ADA-B3 Lab on Wed)
+// Faculty:
+//   SJ  = Dr. Sunil Jha          (QST)
+//   AB  = Dr. Ashlesha Bhise     (GT)
+//   YS  = Dr. Yogendra Singh     (PDE)
+//   DT  = Dr. Dipti Trivedi      (DCCN)
+//   AKT = Dr. Ankit Sharma       (CONM)
+//   VP  = Dr. Vishal Pandey      (IC)
+//   RUP = Ms. Rucha Patel        (DCCN Lab - B3)
+//   SK  = Dr. Swati K            (CAOS)
 // ═══════════════════════════════════════════════════════════════════════════════
 
 function csamBShared(div: string): Lecture[] {
   return [
-    // MONDAY — afternoon theory (shared, after individual morning labs)
-    LUNCH(`${div}-mon-ln`,  'Monday', div),
-    mk(`${div}-mon-ic`,   'Integral Calculus',              'Dr. Vandana Maurya',    '12:10','13:00','403',4,'Main Block','Theory',  'Monday',   '3',div,COLORS.IC),
-    mk(`${div}-mon-ada`,  'Analysis and Design Algorithms', 'Ms. Ati Garg',          '13:10','14:00','305',3,'Main Block','Theory',  'Monday',   '3',div,COLORS.ADA),
-    mk(`${div}-mon-la`,   'Linear Algebra',                'Dr. Ashlesha Bhise',    '14:10','15:00','305',3,'Main Block','Theory',  'Monday',   '3',div,COLORS.LA),
-    mk(`${div}-mon-ps`,   'Probability and Statistics',     'Mr. Naimesh Bhavsar',   '15:10','16:00','305',3,'Main Block','Theory',  'Monday',   '3',div,COLORS.PS),
-    // TUESDAY — afternoon theory (shared, after individual morning labs)
-    LUNCH(`${div}-tue-ln`,  'Tuesday', div),
-    mk(`${div}-tue-dbms`, 'Database Management Systems',    'Ms. Aneri Dave',        '12:10','13:00','403',4,'Main Block','Theory',  'Tuesday',  '3',div,COLORS.DBMS),
-    mk(`${div}-tue-ps`,   'Probability and Statistics',     'Mr. Naimesh Bhavsar',   '13:10','14:00','401',4,'Main Block','Theory',  'Tuesday',  '3',div,COLORS.PS),
-    mk(`${div}-tue-ada`,  'Analysis and Design Algorithms', 'Ms. Ati Garg',          '14:10','15:00','501',5,'Main Block','Theory',  'Tuesday',  '3',div,COLORS.ADA),
-    // WEDNESDAY — afternoon theory (shared, after individual morning labs)
-    LUNCH(`${div}-wed-ln`,  'Wednesday', div),
-    mk(`${div}-wed-dbms`, 'Database Management Systems',    'Ms. Aneri Dave',        '12:10','13:00','403',4,'Main Block','Theory',  'Wednesday','3',div,COLORS.DBMS),
-    mk(`${div}-wed-la`,   'Linear Algebra',                'Dr. Ashlesha Bhise',    '13:10','14:00','305',3,'Main Block','Theory',  'Wednesday','3',div,COLORS.LA),
-    mk(`${div}-wed-ic`,   'Integral Calculus',              'Dr. Vandana Maurya',    '14:10','15:00','305',3,'Main Block','Theory',  'Wednesday','3',div,COLORS.IC),
-    mk(`${div}-wed-java`, 'Introduction to JAVA',           'Dr. Vaishali Chourey',  '15:10','16:00','305',3,'Main Block','Theory',  'Wednesday','3',div,COLORS.JAVA),
-    // THURSDAY — full day (mostly shared, MM is group-labelled but same time/room)
-    mk(`${div}-thu-dbms`, 'Database Management Systems',    'Ms. Aneri Dave',        '09:10','10:00','504',5,'Main Block','Theory',  'Thursday', '3',div,COLORS.DBMS),
-    mk(`${div}-thu-java`, 'Introduction to JAVA',           'Dr. Vaishali Chourey',  '10:10','11:00','504',5,'Main Block','Theory',  'Thursday', '3',div,COLORS.JAVA),
-    LUNCH(`${div}-thu-ln`,  'Thursday', div),
-    mk(`${div}-thu-ps`,   'Probability and Statistics',     'Mr. Naimesh Bhavsar',   '12:10','13:00','403',4,'Main Block','Theory',  'Thursday', '3',div,COLORS.PS),
-    mk(`${div}-thu-la`,   'Linear Algebra',                'Dr. Ashlesha Bhise',    '13:10','14:00','305',3,'Main Block','Theory',  'Thursday', '3',div,COLORS.LA),
-    mk(`${div}-thu-ee`,   'Engineering Economics',          'Dr. Manju Raisinghani', '14:10','15:00','304',3,'Main Block','Theory',  'Thursday', '3',div,COLORS.EE),
-    mk(`${div}-thu-mm`,   'Mind Mapping',                  'Mr. Jayesh Solanki',    '15:10','17:00','504',5,'Main Block','Theory',  'Thursday', '3',div,COLORS.MM),
-    // FRIDAY — shared afternoon
-    LUNCH(`${div}-fri-ln`,  'Friday', div),
-    mk(`${div}-fri-dbms`, 'Database Management Systems',    'Ms. Aneri Dave',        '12:10','13:00','501',5,'Main Block','Theory',  'Friday',   '3',div,COLORS.DBMS),
-    mk(`${div}-fri-ee`,   'Engineering Economics',          'Dr. Manju Raisinghani', '13:10','14:00','501',5,'Main Block','Theory',  'Friday',   '3',div,COLORS.EE),
-    mk(`${div}-fri-ada`,  'Analysis and Design Algorithms', 'Ms. Ati Garg',          '14:10','15:00','403',4,'Main Block','Theory',  'Friday',   '3',div,COLORS.ADA),
+    // MONDAY
+    mk(`${div}-mon-gt`,   'Graph Theory',                              'Dr. Ashlesha Bhise', '11:10', '12:00', '304',   3, 'Main Block',       'Theory', 'Monday',    '4', div, COLORS.GT),
+    LUNCH(`${div}-mon-ln`, 'Monday', div),
+    mk(`${div}-mon-ic`,   'Ideation & Conceptualization',                 'Dr. Vishal Pandey',  '13:10', '15:00', 'IN201', 2, 'INSPIRE Building', 'Theory', 'Monday',    '4', div, COLORS.IC),
+    // TUESDAY
+    mk(`${div}-tue-qst`,  'Basics of Quantum Science and Technology',  'Dr. Sunil Jha',      '11:10', '12:00', '503',   5, 'Main Block',       'Theory', 'Tuesday',   '4', div, COLORS.QST),
+    LUNCH(`${div}-tue-ln`, 'Tuesday', div),
+    mk(`${div}-tue-gt`,   'Graph Theory',                              'Dr. Ashlesha Bhise', '13:10', '14:00', '201',   2, 'Main Block',       'Theory', 'Tuesday',   '4', div, COLORS.GT),
+    mk(`${div}-tue-dccn`, 'Data Communication & Computer Networks',    'Dr. Dipti Trivedi',  '14:10', '15:00', '305',   3, 'Main Block',       'Theory', 'Tuesday',   '4', div, COLORS.DCCN),
+    // WEDNESDAY
+    mk(`${div}-wed-qst`,  'Basics of Quantum Science and Technology',  'Dr. Sunil Jha',      '11:10', '12:00', '504',   5, 'Main Block',       'Theory', 'Wednesday', '4', div, COLORS.QST),
+    LUNCH(`${div}-wed-ln`, 'Wednesday', div),
+    mk(`${div}-wed-dccn`, 'Data Communication & Computer Networks',    'Dr. Dipti Trivedi',  '13:10', '14:00', 'IN201', 2, 'INSPIRE Building', 'Theory', 'Wednesday', '4', div, COLORS.DCCN),
+    mk(`${div}-wed-caos`, 'Computer Architecture and Operating Systems','Dr. Swati K',       '14:10', '15:00', 'IN201', 2, 'INSPIRE Building', 'Theory', 'Wednesday', '4', div, COLORS.CAOS),
+    // THURSDAY
+    mk(`${div}-thu-conm`, 'Computer Oriented Numerical Methods',       'Dr. Ankit Sharma',   '09:10', '10:00', '502',   5, 'Main Block',       'Theory', 'Thursday',  '4', div, COLORS.CONM),
+    mk(`${div}-thu-caos`, 'Computer Architecture and Operating Systems','Dr. Swati K',       '10:10', '11:00', '502',   5, 'Main Block',       'Theory', 'Thursday',  '4', div, COLORS.CAOS),
+    mk(`${div}-thu-pde`,  'Partial Differential Equations',            'Dr. Yogendra Singh', '11:10', '12:00', '502',   5, 'Main Block',       'Theory', 'Thursday',  '4', div, COLORS.PDE),
+    LUNCH(`${div}-thu-ln`, 'Thursday', div),
+    mk(`${div}-thu-dccn`, 'Data Communication & Computer Networks',    'Dr. Dipti Trivedi',  '13:10', '14:00', '401',   4, 'Main Block',       'Theory', 'Thursday',  '4', div, COLORS.DCCN),
+    // FRIDAY
+    mk(`${div}-fri-caos`, 'Computer Architecture and Operating Systems','Dr. Swati K',       '11:10', '12:00', '302',   3, 'Main Block',       'Theory', 'Friday',    '4', div, COLORS.CAOS),
+    LUNCH(`${div}-fri-ln`, 'Friday', div),
+    mk(`${div}-fri-pde`,  'Partial Differential Equations',            'Dr. Yogendra Singh', '13:10', '14:00', '302',   3, 'Main Block',       'Theory', 'Friday',    '4', div, COLORS.PDE),
   ];
 }
 
@@ -194,48 +164,42 @@ function csamBShared(div: string): Lecture[] {
 const csamB1Lectures: Lecture[] = [
   ...csamBShared('CSAM-B1'),
   // MONDAY — morning lab
-  mk('b1-mon-ada-lab','Analysis and Design Algorithms (Lab)','Dr. Krishna Hingrajiya','09:10','11:00','2B',2,'Computer Lab','Practical','Monday','3','CSAM-B1',COLORS.ADA),
+  mk('b1-mon-conm-lab', 'Computer Oriented Numerical Methods (Lab)',       'Dr. Ankit Sharma',   '09:10', '11:00', '5A',  5, 'Computer Lab', 'Practical', 'Monday',    '4', 'CSAM-B1', COLORS.CONM),
   // TUESDAY — morning lab
-  mk('b1-tue-dbms-lab','Database Management Systems (Lab)','Ms. Aneri Dave','09:10','11:00','3C',3,'Computer Lab','Practical','Tuesday','3','CSAM-B1',COLORS.DBMS),
+  mk('b1-tue-caos-lab', 'Computer Architecture and Operating Systems (Lab)','Dr. Swati K',       '09:10', '11:00', '4A',  4, 'Computer Lab', 'Practical', 'Tuesday',   '4', 'CSAM-B1', COLORS.CAOS),
   // WEDNESDAY — morning lab
-  mk('b1-wed-java-lab','Introduction to JAVA (Lab)','Ms. Alpa Rupala','09:10','11:00','2C',2,'Computer Lab','Practical','Wednesday','3','CSAM-B1',COLORS.JAVA),
-  // FRIDAY — morning theory (B1-specific)
-  mk('b1-fri-ic','Integral Calculus','Dr. Vandana Maurya','09:10','10:00','301',3,'Main Block','Theory','Friday','3','CSAM-B1',COLORS.IC),
-  mk('b1-fri-la','Linear Algebra','Dr. Ashlesha Bhise','10:10','11:00','301',3,'Main Block','Theory','Friday','3','CSAM-B1',COLORS.LA),
-  // FRIDAY — afternoon group slot
-  mk('b1-fri-ps','Probability and Statistics','Dr. Yogendra Singh','15:10','16:00','303B',3,'Main Block','Theory','Friday','3','CSAM-B1',COLORS.PS),
+  mk('b1-wed-dccn-lab', 'Data Communication & Computer Networks (Lab)',    'Dr. Dipti Trivedi',  '09:10', '11:00', '5B',  5, 'Computer Lab', 'Practical', 'Wednesday', '4', 'CSAM-B1', COLORS.DCCN),
+  // FRIDAY — morning tutorial
+  mk('b1-fri-pde-tut',  'Partial Differential Equations',                  'Dr. Yogendra Singh', '09:10', '10:00', '302', 3, 'Main Block',   'Tutorial',  'Friday',    '4', 'CSAM-B1', COLORS.PDE),
+  mk('b1-fri-gt-tut',   'Graph Theory',                                    'Dr. Ashlesha Bhise', '10:10', '11:00', '302', 3, 'Main Block',   'Tutorial',  'Friday',    '4', 'CSAM-B1', COLORS.GT),
 ];
 
 // ─── CSAM-B2 ──────────────────────────────────────────────────────────────────
 const csamB2Lectures: Lecture[] = [
   ...csamBShared('CSAM-B2'),
-  // MONDAY — morning lab
-  mk('b2-mon-java-lab','Introduction to JAVA (Lab)','Ms. Alpa Rupala','09:10','11:00','2C',2,'Computer Lab','Practical','Monday','3','CSAM-B2',COLORS.JAVA),
+  // MONDAY — morning tutorial
+  mk('b2-mon-gt-tut',   'Graph Theory',                                    'Dr. Ashlesha Bhise', '09:10', '10:00', '303B', 3, 'Main Block',   'Tutorial',  'Monday',    '4', 'CSAM-B2', COLORS.GT),
+  mk('b2-mon-pde-tut',  'Partial Differential Equations',                  'Dr. Yogendra Singh', '10:10', '11:00', '303B', 3, 'Main Block',   'Tutorial',  'Monday',    '4', 'CSAM-B2', COLORS.PDE),
   // TUESDAY — morning lab
-  mk('b2-tue-ada-lab','Analysis and Design Algorithms (Lab)','Mr. Atul Makwana','09:10','11:00','2B',2,'Computer Lab','Practical','Tuesday','3','CSAM-B2',COLORS.ADA),
+  mk('b2-tue-dccn-lab', 'Data Communication & Computer Networks (Lab)',    'Dr. Dipti Trivedi',  '09:10', '11:00', '4C',   4, 'Computer Lab', 'Practical', 'Tuesday',   '4', 'CSAM-B2', COLORS.DCCN),
   // WEDNESDAY — morning lab
-  mk('b2-wed-dbms-lab','Database Management Systems (Lab)','Ms. Aneri Dave','09:10','11:00','3B',3,'Computer Lab','Practical','Wednesday','3','CSAM-B2',COLORS.DBMS),
-  // FRIDAY — morning theory (B2-specific)
-  mk('b2-fri-la','Linear Algebra','Dr. Ashlesha Bhise','09:10','10:00','304',3,'Main Block','Theory','Friday','3','CSAM-B2',COLORS.LA),
-  mk('b2-fri-ps','Probability and Statistics','Dr. Yogendra Singh','10:10','11:00','304',3,'Main Block','Theory','Friday','3','CSAM-B2',COLORS.PS),
-  // FRIDAY — afternoon group slot
-  mk('b2-fri-ic','Integral Calculus','Dr. Vandana Maurya','15:10','16:00','202',2,'Main Block','Theory','Friday','3','CSAM-B2',COLORS.IC),
+  mk('b2-wed-conm-lab', 'Computer Oriented Numerical Methods (Lab)',       'Dr. Ankit Sharma',   '09:10', '11:00', '5A',   5, 'Computer Lab', 'Practical', 'Wednesday', '4', 'CSAM-B2', COLORS.CONM),
+  // FRIDAY — morning lab
+  mk('b2-fri-caos-lab', 'Computer Architecture and Operating Systems (Lab)','Dr. Swati K',       '09:10', '11:00', '5A',   5, 'Computer Lab', 'Practical', 'Friday',    '4', 'CSAM-B2', COLORS.CAOS),
 ];
 
 // ─── CSAM-B3 ──────────────────────────────────────────────────────────────────
 const csamB3Lectures: Lecture[] = [
   ...csamBShared('CSAM-B3'),
   // MONDAY — morning lab
-  mk('b3-mon-dbms-lab','Database Management Systems (Lab)','Ms. Aneri Dave','09:10','11:00','5B',5,'Computer Lab','Practical','Monday','3','CSAM-B3',COLORS.DBMS),
+  mk('b3-mon-caos-lab', 'Computer Architecture and Operating Systems (Lab)','Dr. Swati K',       '09:10', '11:00', '5B',   5, 'Computer Lab', 'Practical', 'Monday',    '4', 'CSAM-B3', COLORS.CAOS),
   // TUESDAY — morning lab
-  mk('b3-tue-java-lab','Introduction to JAVA (Lab)','Ms. Alpa Rupala','09:10','11:00','2C',2,'Computer Lab','Practical','Tuesday','3','CSAM-B3',COLORS.JAVA),
-  // WEDNESDAY — morning lab
-  mk('b3-wed-ada-lab','Analysis and Design Algorithms (Lab)','Mr. Atul Makwana','09:10','11:00','3C',3,'Computer Lab','Practical','Wednesday','3','CSAM-B3',COLORS.ADA),
-  // FRIDAY — morning theory (B3-specific)
-  mk('b3-fri-ps','Probability and Statistics','Dr. Yogendra Singh','09:10','10:00','305',3,'Main Block','Theory','Friday','3','CSAM-B3',COLORS.PS),
-  mk('b3-fri-ic','Integral Calculus','Dr. Vandana Maurya','10:10','11:00','305',3,'Main Block','Theory','Friday','3','CSAM-B3',COLORS.IC),
-  // FRIDAY — afternoon group slot
-  mk('b3-fri-la','Linear Algebra','Dr. Ashlesha Bhise','15:10','16:00','303A',3,'Main Block','Theory','Friday','3','CSAM-B3',COLORS.LA),
+  mk('b3-tue-conm-lab', 'Computer Oriented Numerical Methods (Lab)',       'Dr. Ankit Sharma',   '09:10', '11:00', '5A',   5, 'Computer Lab', 'Practical', 'Tuesday',   '4', 'CSAM-B3', COLORS.CONM),
+  // WEDNESDAY — morning tutorial
+  mk('b3-wed-gt-tut',   'Graph Theory',                                    'Dr. Ashlesha Bhise', '09:10', '10:00', '303A', 3, 'Main Block',   'Tutorial',  'Wednesday', '4', 'CSAM-B3', COLORS.GT),
+  mk('b3-wed-pde-tut',  'Partial Differential Equations',                  'Dr. Yogendra Singh', '10:10', '11:00', '303A', 3, 'Main Block',   'Tutorial',  'Wednesday', '4', 'CSAM-B3', COLORS.PDE),
+  // FRIDAY — morning lab
+  mk('b3-fri-dccn-lab', 'Data Communication & Computer Networks (Lab)',    'Ms. Rucha Patel',    '09:10', '11:00', '5B',   5, 'Computer Lab', 'Practical', 'Friday',    '4', 'CSAM-B3', COLORS.DCCN),
 ];
 
 // ═══════════════════════════════════════════════════════════════════════════════

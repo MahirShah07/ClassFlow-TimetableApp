@@ -66,7 +66,7 @@ export default function Settings() {
               </div>
               {currentBatch && (
                 <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginTop: '2px' }}>
-                  Semester III · Adani University
+                  Semester IV · Adani University
                 </div>
               )}
             </div>

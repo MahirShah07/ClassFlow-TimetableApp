@@ -7,14 +7,14 @@ import './BatchSelector.css';
 const GROUPS = [
   {
     key: 'CSAMA',
-    label: 'Semester III — CSAM-A',
+    label: 'Semester IV — CSAM-A',
     dotColor: '#1677ff',
     sections: ['CSAMA1', 'CSAMA2', 'CSAMA3'] as BatchId[],
     emoji: '🔵',
   },
   {
     key: 'CSAMB',
-    label: 'Semester III — CSAM-B',
+    label: 'Semester IV — CSAM-B',
     dotColor: '#52c41a',
     sections: ['CSAMB1', 'CSAMB2', 'CSAMB3'] as BatchId[],
     emoji: '🟢',
@@ -104,7 +104,7 @@ export default function BatchSelector() {
                       {config.section}
                     </div>
                     <div className="bs-card-name">Section {config.section}</div>
-                    <div className="bs-card-sub">{SECTION_EMOJI[batchId]} Sem III</div>
+                    <div className="bs-card-sub">{SECTION_EMOJI[batchId]} Sem IV</div>
                   </motion.button>
                 );
               })}
